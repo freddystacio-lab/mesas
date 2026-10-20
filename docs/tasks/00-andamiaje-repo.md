@@ -1,6 +1,6 @@
 # 00 · andamiaje-repo
 
-> **Estado: hecha** el 2026-10-20, salvo los pasos 11 y 12 (repo en GitHub y push), que esperan autorización. Ver `docs/SESSION_HANDOFF.md`.
+> **Estado: hecha** el 2026-10-20 (repo privado en GitHub y CI en verde). Ver `docs/SESSION_HANDOFF.md`.
 
 **Fase:** base (secuencial) · **Dueño:** integrador · **Agente:** general (razonamiento medio)
 **Rama sugerida:** `feat/t00-andamiaje` · **Worktree:** `~/projects/mesas-wt/00-andamiaje`
