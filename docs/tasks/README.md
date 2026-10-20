@@ -25,7 +25,7 @@ fuente de verdad del reparto de trabajo: **una tarea = un archivo = una rama = u
 | 00  | [andamiaje-repo](00-andamiaje-repo.md)                       | base          | integrador | —          | `feat/t00-andamiaje` | general                     |
 | 01  | [esquema-datos-migraciones](01-esquema-datos-migraciones.md) | base          | integrador | 00         | `feat/t01-esquema`   | general (razonamiento alto) |
 | 02  | [auth-roles-locales](02-auth-roles-locales.md)               | paralela (O1) | subagente  | 01         | `feat/t02-auth`      | general + explore (fase 1)  |
-| 03  | [menu-catalogo](03-menu-catalogo.md)                         | paralela (O1) | subagente  | 01         | `feat/t03-menu`      | general                     |
+| 03  | [menu-catalogo](03-menu-catalogo.md)                         | paralela (O1) | subagente  | 01, 02     | `feat/t03-menu`      | general                     |
 | 04  | [mapa-mesas](04-mapa-mesas.md)                               | paralela (O2) | subagente  | 02         | `feat/t04-mesas`     | general                     |
 | 05  | [cuenta-items](05-cuenta-items.md)                           | paralela (O3) | subagente  | 02, 03, 04 | `feat/t05-cuenta`    | general (razonamiento alto) |
 | 06  | [division-propina-cierre](06-division-propina-cierre.md)     | paralela (O4) | subagente  | 05         | `feat/t06-cierre`    | general (razonamiento alto) |
@@ -35,6 +35,35 @@ fuente de verdad del reparto de trabajo: **una tarea = un archivo = una rama = u
 
 O = onda. La **onda 0** es secuencial y la hace el integrador. Las ondas O1–O5 contienen
 trabajo paralelizable (una tarea por subagente, en worktree propio).
+
+### Clasificación de ejecutores (2026-10-20)
+
+El campo **Ejecutor** de cada tarjeta prevalece sobre las etiquetas históricas de
+"Dueño", "Agente" y ondas del índice. T01 va primero y se ejecutará por un solo
+trabajador Codex `xhigh`. T00 ya está hecha; T01 quedó integrada localmente en `main`
+con comprobaciones aprobadas el 2026-10-20. T02–T09 siguen pendientes.
+El usuario dio su **OK para iniciar T01** el 2026-10-20. Las demás tarjetas esperan
+sus dependencias y la revisión de sus contratos.
+
+- `codex-xhigh`: núcleo crítico de datos, dinero, permisos o seguridad.
+- `codex-high`: coordinador; prepara contratos, revisa e integra con autorización.
+- `free`: trabajador OpenCode; implementa un contrato cerrado y revisado.
+- La flecha en **Ejecutor** indica fases sucesivas, con un solo agente por fase.
+  Antes de lanzar una tarjeta mixta, el coordinador fija el reparto de archivos y
+  el contrato; no se comparte un worktree entre trabajadores simultáneos.
+- No hay paralelismo automático por pertenecer a una onda: las dependencias deben
+  estar integradas en `main`. T03 también depende de T02 porque usa `shared/rbac.ts`.
+  T08 espera T07 para completar las comprobaciones del resumen del día.
+- Máximo dos trabajadores simultáneos en tarjetas independientes. Los gratuitos
+  solo reciben código y datos de ejemplo, sin secretos ni datos personales reales.
+
+La clasificación inicial no inició implementación. Tras el OK del usuario se lanzó
+solo T01, en el panel `Georgia`, con rama y worktree exclusivos. Entregó `facf3cd`;
+el coordinador repitió sus verificaciones y la revisión independiente no encontró
+defectos accionables. El usuario autorizó integrar T01 y su documentación localmente
+en `main` el 2026-10-20. No se han lanzado otras tarjetas.
+La integración y sus checks están completos. La siguiente tarjeta es T02; T03 espera
+también la integración de T02 y su contrato de permisos.
 
 ---
 

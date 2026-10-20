@@ -1,5 +1,9 @@
 # 09 · integracion-verificacion
 
+**Ejecutor:** `codex-high` (coordinador).
+**Motivo:** reúne las entregas, revisa sus diferencias y verifica el sistema completo. Si aparece un cambio crítico de datos, dinero o seguridad, se separa para `codex-xhigh`.
+**Autorizaciones:** merge, push, PR, deploy y cambios de secretos siguen requiriendo autorización explícita; la clasificación no los autoriza.
+
 **Fase:** cierre · **Dueño:** integrador · **Agente:** general (**razonamiento alto**)
 **Rama:** `main` (trabajo directo en `main` o rama `chore/t09-integracion`)
 **Worktree:** `~/projects/mesas` (base)

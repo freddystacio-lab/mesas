@@ -1,5 +1,9 @@
 # 02 · auth-roles-locales
 
+**Ejecutor:** `codex-xhigh` (núcleo de seguridad) → `free` (pantallas con contrato revisado).
+**Motivo:** sesiones, roles y separación entre locales requieren revisión crítica; las pantallas pueden consumir ese núcleo sin decidir permisos.
+**Separación previa al lanzamiento:** el coordinador debe fijar interfaces y archivos exclusivos de cada fase; nunca dos trabajadores simultáneos en esta tarjeta.
+
 **Fase:** paralela O1 · **Dueño:** subagente · **Agente:** general (+ **explore** en la fase 1)
 **Rama sugerida:** `feat/t02-auth` · **Worktree:** `~/projects/mesas-wt/02-auth`
 **SHA base:** `main` tras T01 (el integrador lo indica al asignar)

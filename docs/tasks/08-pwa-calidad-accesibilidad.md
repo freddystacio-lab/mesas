@@ -1,5 +1,10 @@
 # 08 · pwa-calidad-accesibilidad
 
+**Ejecutor:** `codex-high` (contrato PWA y configuración compartida) → `free` (recursos PWA, revisión visual, accesibilidad y E2E).
+**Motivo:** el coordinador define caché y cambios de configuración; el trabajador implementa y comprueba criterios visibles sin cambiar datos, permisos ni cálculos.
+**Separación previa al lanzamiento:** fijar archivos exclusivos por fase y resolver el alcance de capturas en `docs/capturas/`; los arreglos en pantallas prohibidas se solicitan a su dueño. Ningún paquete se instala sin aprobación.
+**Condición adicional:** la captura y el E2E del resumen esperan a T07 integrada; no se declara completa la tarjeta antes.
+
 **Fase:** paralela O5 · **Dueño:** subagente · **Agente:** general
 **Rama sugerida:** `feat/t08-calidad` · **Worktree:** `~/projects/mesas-wt/08-calidad`
 **SHA base:** `main` con T05 y T06 integrados (el integrador lo indica al asignar)

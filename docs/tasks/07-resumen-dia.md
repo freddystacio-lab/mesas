@@ -1,5 +1,9 @@
 # 07 · resumen-dia
 
+**Ejecutor:** `codex-xhigh` (agregaciones monetarias y corte del día) → `free` (pantalla con contrato revisado).
+**Motivo:** sumar ventas y propinas sin duplicarlas y asignarlas al día correcto afecta el cuadre de caja; la pantalla solo presenta cifras calculadas por el servidor.
+**Separación previa al lanzamiento:** el coordinador debe fijar fórmulas, interfaces y archivos exclusivos de cada fase; nunca dos trabajadores simultáneos en esta tarjeta.
+
 **Fase:** paralela O5 · **Dueño:** subagente · **Agente:** general
 **Rama sugerida:** `feat/t07-resumen` · **Worktree:** `~/projects/mesas-wt/07-resumen`
 **SHA base:** `main` con T06 integrado (el integrador lo indica al asignar)

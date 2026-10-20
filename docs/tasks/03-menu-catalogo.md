@@ -1,9 +1,13 @@
 # 03 · menu-catalogo
 
+**Ejecutor:** `codex-high` (completar contrato) → `free` (implementación).
+**Motivo:** el catálogo sigue reglas de edición y validación definidas; antes de delegar faltan las respuestas exactas de API y el uso de los permisos de T02. No decide reglas de dinero ni modifica permisos.
+**Condición de lanzamiento:** T01 y T02 integradas y contrato revisado; el coordinador delimita archivos antes de delegar.
+
 **Fase:** paralela O1 · **Dueño:** subagente · **Agente:** general
 **Rama sugerida:** `feat/t03-menu` · **Worktree:** `~/projects/mesas-wt/03-menu`
-**SHA base:** `main` tras T01 (el integrador lo indica al asignar)
-**Depende de:** 01 · **Puerto asignado:** 5183
+**SHA base:** `main` tras T01 y T02 (el integrador lo indica al asignar)
+**Depende de:** 01, 02 · **Puerto asignado:** 5183
 
 ## Objetivo
 

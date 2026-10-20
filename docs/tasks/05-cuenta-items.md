@@ -1,5 +1,9 @@
 # 05 · cuenta-items
 
+**Ejecutor:** `codex-xhigh` (totales y escrituras de cuenta) → `free` (pantalla con contrato revisado).
+**Motivo:** cantidades fraccionarias, redondeos, precios históricos y bloqueo tras pagos pueden alterar lo que se cobra; la pantalla consume los resultados del núcleo.
+**Separación previa al lanzamiento:** el coordinador debe fijar interfaces y archivos exclusivos de cada fase; nunca dos trabajadores simultáneos en esta tarjeta.
+
 **Fase:** paralela O3 · **Dueño:** subagente · **Agente:** general (**razonamiento alto**)
 **Rama sugerida:** `feat/t05-cuenta` · **Worktree:** `~/projects/mesas-wt/05-cuenta`
 **SHA base:** `main` con T02–T04 integrados (el integrador lo indica al asignar)

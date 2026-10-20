@@ -1,5 +1,9 @@
 # 06 · division-propina-cierre
 
+**Ejecutor:** `codex-xhigh` (división, propinas, pagos y cierre) → `free` (pantallas con contrato revisado).
+**Motivo:** debe cuadrar cada peso, evitar pagos duplicados y cerrar solo cuentas pagadas; las pantallas presentan esas operaciones ya definidas.
+**Separación previa al lanzamiento:** el coordinador debe fijar interfaces y archivos exclusivos de cada fase; nunca dos trabajadores simultáneos en esta tarjeta.
+
 **Fase:** paralela O4 · **Dueño:** subagente · **Agente:** general (**razonamiento alto**)
 **Rama sugerida:** `feat/t06-cierre` · **Worktree:** `~/projects/mesas-wt/06-cierre`
 **SHA base:** `main` con T05 integrado (el integrador lo indica al asignar)

@@ -1,5 +1,9 @@
 # 04 · mapa-mesas
 
+**Ejecutor:** `codex-high` (completar contrato) → `free` (implementación).
+**Motivo:** la grilla, el refresco y los endpoints siguen reglas conocidas. El contrato debe definir cómo abrir cuentas sin duplicados usando la restricción de T01 y los permisos de T02.
+**Condición de lanzamiento:** contratos y restricción de cuenta única revisados; si requieren cambiar esquema o seguridad, esa parte corresponde a `codex-xhigh`, nunca al trabajador gratuito.
+
 **Fase:** paralela O2 · **Dueño:** subagente · **Agente:** general
 **Rama sugerida:** `feat/t04-mesas` · **Worktree:** `~/projects/mesas-wt/04-mesas`
 **SHA base:** `main` tras T01 + T02 integrados (el integrador lo indica al asignar)
