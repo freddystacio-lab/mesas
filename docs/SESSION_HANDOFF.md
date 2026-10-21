@@ -1,6 +1,6 @@
 # Estado de la sesión
 
-Actualizado: 2026-10-21,17:48. T02 integrada localmente en main con squash autorizado; push autorizado en curso. Cuota recargada,99% confirmado antes de la revisión final.
+Actualizado: 2026-10-21,17:48. T02 integrada y publicada en main mediante squash `e007028`. Cuota recargada,99% confirmado antes de la revisión final.
 T02 es la única tarjeta de esta sesión. Base previa main `a2044a7`; no iniciar T03/T04 ni deploy.
 
 ## Preparación y entrega actual
@@ -57,7 +57,8 @@ base `a2044a7`. Código revisado conservado, salvo ajuste exclusivo de tipos en
 shared/auth/{database,native-database}.ts durante el hook de integración. `vp check` sin avisos, `vp test`8/8 y `vp build`
 OK sobre main local, 2026-10-21 17:51. Logs `.tmp/t02-main-{check,test,build}.log`.
 No se repitieron suites de navegador aceptadas ni se tocaron datos/secretos.
-Push autorizado en curso; comprobar origin/main y CI antes de declarar publicación final.
+Push completado: origin/main avanzó de `efd0616` a `e007028`. CI de publicación:
+https://github.com/freddystacio-lab/mesas/actions/runs/39674481921 (resultado en GitHub).
 Origin/main estaba en `efd0616`, sin cambios remotos nuevos; el push incluye los dos
 commits previos de main local (incluida T01) y el squash de T02. Sin force-push ni rebase.
 Montaje de VenueSwitcher en shell corresponde a T09, explícitamente documentado allí.
@@ -83,5 +84,16 @@ Incidencia de integración: el hook vp staged revisa archivos aislados y no reso
 tipo global generado D1Database, aunque check completo pasaba. Se sustituyó por el tipo
 de parámetro de drizzle y un contrato mínimo de withSession. Cambio exclusivamente de
 tipos; sin tocar operaciones, first-primary, consultas ni permisos. Check focalizado
-de ambos archivos pasó sin avisos. Se repiten check/test/build por este ajuste y se
-registran sus resultados en .tmp/t02-main-*.log antes de confirmar el commit.
+de ambos archivos pasó sin avisos. Se repiten check/test/build por este ajuste y resultados aprobados: check sin avisos,8 unitarios y build. Logs .tmp/t02-main-*.log.
+Los archivos JavaScript compilados conservan los mismos nombres/hash que antes del ajuste.
+El hook de commit pasó; commit squash `e007028`, publicado con push normal autorizado.
+
+## Estado para retomar
+
+T01 y T02 están publicadas en main; T02 incluye Playwright del proyecto. No queda
+trabajo de implementación ni verificación local pendiente de esta tarjeta. Ver CI
+del HEAD remoto en GitHub como fuente de resultado remoto, sin inventar un deploy.
+No se creó PR ni se desplegó; el usuario autorizó integración local y push directo.
+T03 es la siguiente tarjeta dependiente disponible, pero no se inició ni se delegó.
+Mantener ramas/worktrees hasta una limpieza autorizada; no hay servidores ni trabajadores
+de Mesas activos aparte del coordinador. Otros proyectos no se tocaron.

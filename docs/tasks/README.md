@@ -44,8 +44,8 @@ trabajador Codex `xhigh`. T00 ya está hecha; T01 quedó integrada localmente en
 con comprobaciones aprobadas el 2026-10-20. T02–T09 siguen pendientes.
 T02 verificada: UI `e6ce321` (13/124 y2 smoke), correctivo `b00e09a` (14/379),
 revisión crítica final sin defectos accionables. Check,8 unitarios y build en verde.
-Todos los trabajadores/servidores cerrados. Usuario autorizó squash local de T02+Playwright
-y push: main local verificado; publicación en curso, sin deploy.
+Todos los trabajadores/servidores de Mesas cerrados. T02+Playwright integradas por
+squash `e007028`, push autorizado completado a main, sin deploy.
 Estado en [SESSION_HANDOFF](../SESSION_HANDOFF.md).
 El usuario dio su **OK para iniciar T01** el 2026-10-20. Las demás tarjetas esperan
 sus dependencias y la revisión de sus contratos.

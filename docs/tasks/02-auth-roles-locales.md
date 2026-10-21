@@ -3,7 +3,7 @@
 **Ejecutor:** `codex-xhigh` (núcleo de seguridad) → `free` (pantallas con contrato revisado).
 **Motivo:** sesiones, roles y separación entre locales requieren revisión crítica; las pantallas pueden consumir ese núcleo sin decidir permisos.
 **Separación previa al lanzamiento:** el coordinador debe fijar interfaces y archivos exclusivos de cada fase; nunca dos trabajadores simultáneos en esta tarjeta.
-**Estado:** T02 integrada localmente en main con squash autorizado de T02+Playwright. Check sin avisos,8 unitarios y build en verde sobre main; UI13/124+2smoke y correctivo14/379 preservados, revisión final sin hallazgos. Push autorizado en curso; sin deploy.
+**Estado:** T02 integrada y publicada en main, squash `e007028` (T02+Playwright). Check sin avisos,8 unitarios y build en verde sobre main; UI13/124+2smoke y correctivo14/379 preservados, revisión final sin hallazgos. Push completado; sin deploy.
 
 **Fase:** paralela O1 · **Dueño:** subagente · **Agente:** general (+ **explore** en la fase 1)
 **Rama sugerida:** `feat/t02-auth` · **Worktree:** `~/projects/mesas-wt/02-auth`
@@ -618,5 +618,10 @@ T02 verificada, sin integración a main ni push; ambos esperan OK explícito.
 
 OK explícito del usuario para integrar main y push. Squash de `feat/coordinacion-t02`
 (`d4ffc28`) sobre main `a2044a7`; código idéntico a preparación revisada. Check sin
-avisos,8 unitarios y build aprobados sobre main local. Push en curso, sin deploy.
+avisos,8 unitarios y build aprobados sobre main local. Push completado a origin/main (`e007028`), sin deploy.
 No se repiten suites UI/HTTP aceptadas; informes previos conservan sus límites.
+
+Publicación confirmada: `git push origin main` actualizó `efd0616..e007028`. Ajuste
+exclusivo de tipos para el hook en database/native-database, sin cambio de JavaScript
+compilado (mismos hashes), con check,8 unitarios,build y hook aprobados. Resultado
+de CI en GitHub; no desplegado. La integración publicó también la base T01 previa.
