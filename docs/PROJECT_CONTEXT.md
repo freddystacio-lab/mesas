@@ -1,6 +1,6 @@
 # Contexto del proyecto Mesas
 
-Actualizado: 2026-10-20 · T01 · Void 1.1.12 · D1/SQLite.
+Actualizado: 2026-10-20 · T01 integrada; T02 fase A en entrega parcial · Void 1.1.12 · D1/SQLite.
 
 ## Fuentes de verdad
 
@@ -152,3 +152,54 @@ el modo sin aislamiento permite que Node/Jiti registre y muestre todos los casos
 mantiene su smoke test existente y **no descubre `db/**`**. El chequeo local abre únicamente
 el archivo D1 propio de este worktree en modo lectura tras reset/seed. La prueba de generación
 retiene su copia en `/tmp/mesas-t01-auth-*` para inspección. No requiere paquetes nuevos.
+
+## T02 fase A: contrato y límites
+
+Núcleo implementado en `feat/t02-auth`, sin integrar en main ni aprobar por el coordinador;
+T02 sigue incompleta hasta fase B. Contrato tipado: `shared/auth/contracts.ts`.
+[Entrega parcial y endpoints exactos](tasks/02-auth-roles-locales.md#entrega-parcial-de-fase-a--2026-10-20).
+Las referencias anteriores a T02 como futura se conservan como contexto de T01; su núcleo
+ya revalida identidad, local, rol y `staff.active` en cada petición desde el primario D1.
+
+UI: usar exclusivamente `src/features/{auth,venues,staff}/api.ts` y tipos públicos. No importar
+servidor. Las páginas `.server.ts` ya existen, pero no hay TSX de esta fase ni páginas nuevas
+probadas en navegador. Landings de B: `/login`, `/venues`, `/admin/staff`; sin salto a `/tables`.
+
+Auth nativa configurada en `auth.ts`: registro público bloqueado, Origin exacto en escrituras,
+respuestas por lista de campos públicos y cookies HttpOnly; no hay tokens/hashes en JSON.
+Altas `mode=create` y vínculos `mode=link` no alteran cuentas existentes ni staff de otros locales.
+Cambio inicial persistido mediante marcador en la tabla verification existente, sin migraciones;
+cambio correcto revoca sesiones, rota la actual y elimina el marcador. Solo cuentas nuevas llevan
+marcador; no se modifica retroactivamente a usuarios existentes. Sin recuperación por correo.
+
+Puente privado `shared/auth/native.ts`: instancia `__voidAuth` de runVoidAuthMiddleware, comprobada
+leyendo `node_modules/void/dist/better-auth-shared-D-6z0q0f.mjs` de Void 1.1.12. Solo se usa en
+servidor para hash nativo y derivación de firma por usuario/sesión. No es API pública: cualquier
+actualización de Void exige revisar el puente y repetir la suite; su ausencia falla cerrado.
+No se introdujeron secretos propios; Void mantiene su secreto nativo y su modo local de desarrollo.
+
+Verificados: 138 casos HTTP sobre Workers real, con fixtures sintéticos del D1 nuevo del worktree,
+sin exposición de tokens en JSON, revocación inmediata y protección concurrente del último admin.
+Comandos finales y checkpoint: [SESSION_HANDOFF](SESSION_HANDOFF.md). No se verificó UI ni producción.
+
+### Corrección tras revisión de 4c3e268 (P1/P2)
+
+La entrega inicial no fue aprobada. Su revalidación de staff en el primario no garantizaba que
+Void leyera también la sesión nativa desde el primario. `auth.ts` configura ahora la misma
+instancia Better Auth con `nativeDatabase` (`shared/auth/native-database.ts`), usando su adapter
+Drizzle instalado, las cuatro tablas existentes y D1 first-primary. Se aplica antes de resolver
+getSession en el middleware. El fallback de defaults solo permite la introspección sin bindings
+durante codegen; en ejecución normal se suministra DB. El contrato público sigue igual.
+
+Void añade después de la ruta los headers de su getSession previo. Durante mutaciones nativas
+se desactiva la renovación y el hook get-session descarta sus Set-Cookie, evitando sobrescribir
+la cookie nueva de login/cambio o la eliminación de logout. En peticiones normales se conserva
+la renovación diaria. No hay cambios en el runtime de Void, Vite, env ni dependencias.
+
+Evidencia correctiva: 16 peticiones de tests/t02/session-regressions.mjs con Worker compilado,
+middleware Void real y dos D1 nuevos sintéticos; uno conserva el token ya revocado mientras el
+primario lo rechaza. Incluye rotación/logout de sesión con renovación pendiente, cookie nueva
+válida en la siguiente petición, token viejo inválido y renovación normal todavía activa.
+Además, runtime.mjs pasa 140 comprobaciones HTTP en Workers de desarrollo. El lector atrasado
+es una simulación controlada de selección de D1 local, no una réplica remota desplegada.
+T02 sigue incompleta; fase B y revisión correctiva del coordinador pendientes.

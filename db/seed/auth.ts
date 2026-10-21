@@ -1,5 +1,6 @@
 import { hashPassword } from "better-auth/crypto";
 import type { SeedContext } from "void/seed";
+import { passwordChangeExpiry, passwordChangeIdentifier } from "../../shared/auth/policy";
 import { DEVELOPMENT_VENUE_ID } from "./venues";
 
 // Datos públicos de EJEMPLO, solo para la base local creada por `void db seed`.
@@ -23,7 +24,7 @@ export async function seedAuth({ db, schema }: SeedContext<typeof import("../sch
       updatedAt: now,
     })
     .onConflictDoNothing();
-  await db
+  const createdAccounts = await db
     .insert(schema.accountTable)
     .values({
       id: "dev-account-admin",
@@ -34,7 +35,21 @@ export async function seedAuth({ db, schema }: SeedContext<typeof import("../sch
       createdAt: now,
       updatedAt: now,
     })
-    .onConflictDoNothing();
+    .onConflictDoNothing()
+    .returning({ id: schema.accountTable.id });
+  if (createdAccounts.length) {
+    await db
+      .insert(schema.verificationTable)
+      .values({
+        id: "dev-initial-password-admin",
+        identifier: passwordChangeIdentifier(DEVELOPMENT_ADMIN.id),
+        value: "required",
+        expiresAt: passwordChangeExpiry,
+        createdAt: now,
+        updatedAt: now,
+      })
+      .onConflictDoNothing();
+  }
   await db
     .insert(schema.staff)
     .values({

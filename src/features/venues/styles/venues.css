@@ -1,0 +1,80 @@
+/* Pantalla de elección de local y local activo. */
+
+.mesas-venues {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mesas-venue {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--mesas-border);
+  border-radius: var(--mesas-radius);
+  background: var(--mesas-surface);
+}
+
+.mesas-venue--active {
+  border-color: var(--mesas-accent);
+  box-shadow: inset 3px 0 0 var(--mesas-accent);
+}
+
+.mesas-venue__info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.mesas-venue__name {
+  font-weight: 600;
+}
+
+.mesas-venue__role {
+  color: var(--mesas-muted);
+  font-size: 0.9375rem;
+}
+
+.mesas-summary {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+}
+
+.mesas-summary dt {
+  font-size: 0.8125rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--mesas-muted);
+}
+
+.mesas-summary dd {
+  margin: 4px 0 0;
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.mesas-summary__block {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+@media (max-width: 520px) {
+  .mesas-venue {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .mesas-venue .mesas-button {
+    width: 100%;
+  }
+}

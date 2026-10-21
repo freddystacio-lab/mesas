@@ -42,6 +42,11 @@ El campo **Ejecutor** de cada tarjeta prevalece sobre las etiquetas históricas 
 "Dueño", "Agente" y ondas del índice. T01 va primero y se ejecutará por un solo
 trabajador Codex `xhigh`. T00 ya está hecha; T01 quedó integrada localmente en `main`
 con comprobaciones aprobadas el 2026-10-20. T02–T09 siguen pendientes.
+T02 verificada: UI `e6ce321` (13/124 y2 smoke), correctivo `b00e09a` (14/379),
+revisión crítica final sin defectos accionables. Check,8 unitarios y build en verde.
+Todos los trabajadores/servidores cerrados. Usuario autorizó squash local de T02+Playwright
+y push: main local verificado; publicación en curso, sin deploy.
+Estado en [SESSION_HANDOFF](../SESSION_HANDOFF.md).
 El usuario dio su **OK para iniciar T01** el 2026-10-20. Las demás tarjetas esperan
 sus dependencias y la revisión de sus contratos.
 
@@ -61,8 +66,8 @@ La clasificación inicial no inició implementación. Tras el OK del usuario se 
 solo T01, en el panel `Georgia`, con rama y worktree exclusivos. Entregó `facf3cd`;
 el coordinador repitió sus verificaciones y la revisión independiente no encontró
 defectos accionables. El usuario autorizó integrar T01 y su documentación localmente
-en `main` el 2026-10-20. No se han lanzado otras tarjetas.
-La integración y sus checks están completos. La siguiente tarjeta es T02; T03 espera
+en `main` el 2026-10-20. En aquella ronda no se lanzaron otras tarjetas.
+La integración y sus checks están completos. T02 está en curso; T03 espera
 también la integración de T02 y su contrato de permisos.
 
 ---

@@ -1,0 +1,9 @@
+  captura docs/capturas/t02/final/login-desktop.png
+  captura docs/capturas/t02/final/login-error-desktop.png
+  FALLA suite: locator.waitFor: Timeout 20000ms exceeded. Call log: [2m - waiting for locator('[data-venue-ready="true"]') to be visible[22m
+
+================ resumen ================
+0 escenarios; 4 comprobaciones; 1 fallos.
+1 comprobaciones fallidas:
+  - [suite] locator.waitFor: Timeout 20000ms exceeded. Call log: [2m - waiting for locator('[data-venue-ready="true"]') to be visible[22m
+Capturas en docs/capturas/t02/final

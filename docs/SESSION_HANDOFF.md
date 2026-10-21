@@ -1,107 +1,87 @@
 # Estado de la sesión
 
-Última actualización: 2026-10-20 · T01 integrada localmente en `main`.
+Actualizado: 2026-10-21,17:48. T02 integrada localmente en main con squash autorizado; push autorizado en curso. Cuota recargada,99% confirmado antes de la revisión final.
+T02 es la única tarjeta de esta sesión. Base previa main `a2044a7`; no iniciar T03/T04 ni deploy.
 
-## Hecho
+## Preparación y entrega actual
 
-T01 implementada en `/home/freddy/projects/mesas-wt/01-esquema`, desde
-`8dd81f4742b86607be090d64743a08dcf0790fd8`. Único trabajador, sin otras tarjetas.
-El [informe de T01](tasks/01-esquema-datos-migraciones.md#informe-de-entrega--2026-10-20)
-enumera archivos, comandos, decisiones y límites; [PROJECT_CONTEXT](PROJECT_CONTEXT.md)
-documenta los contratos para las tareas siguientes.
+Coordinador Sol low en `feat/coordinacion-t02`, raíz de Mesas. Reúne Playwright propio
+`3c087da`, transición `ea3b4a2`, correctivo entre pestañas `b00e09a` y entrega UI Luna
+`e6ce321`. El usuario dio OK explícito para integrar T02 y Playwright en main, verificar y hacer push.
+Se aplicó squash desde `feat/coordinacion-t02` (`d4ffc28`), conservando las ramas de origen.
 
-- `db/schema.ts`: diez tablas de negocio y cuatro de Better Auth; `messages` conservada.
-- Nueva migración aditiva `20261020195521_special_invisible_woman.sql` con snapshot/journal;
-  migración original intacta. Formato timestamp real de Void aceptado por el coordinador.
-- FKs por local/cuenta, cuenta abierta única, CLP enteros y cantidades en milésimas, notas,
-  snapshots de precio/producto/categoría, pago único por porción e idempotencia por local.
-- `staff.active` permite desactivar personal conservando historial. T02 debe revalidar su
-  vigencia en cada petición. Productos/personal referenciados no se borran: se desactivan.
-- Seed modular: un local Sucursal, admin público de ejemplo **solo de desarrollo**, mensaje
-  del starter y menú vacío para T03. Repetir los módulos no cambia credenciales ni reactiva staff.
-- Tres verificadores bajo `db/tests/`: integridad en memoria, D1 local y activación de auth en
-  copia temporal. Sin dependencias nuevas, secretos ni datos del proyecto base.
+Luna trabajó desde `21462b7` en `feat/t02-auth`, worktree `~/projects/mesas-wt/02-auth`,
+panel Adam, `codex -p economico`. Coordinador confirmó visualmente GPT-6-Luna high;
+el trabajador no podía certificarlo desde su interfaz, diferencia aclarada aquí.
+Entrega revisada: solo tests/t02/ui/t02-ui.mjs, capturas y su informe; núcleo congelado intacto.
 
-## Verificaciones previas de T01
+Informe: [T02_LUNA_RESULT](handoffs/T02_LUNA_RESULT.md). Resultado: **13 escenarios,
+124 comprobaciones UI, 0 fallos**, más **2 smoke Playwright** escritorio/móvil.
+Incluye login inválido/válido, persistencia/logout, selección y permisos por local,
+alta/vincular/roles/desactivar/reactivar, último admin, contraseña inicial, pérdida
+propia, 401/403 reales, offline, teclado y foco. Sin overflow ni objetivos medidos <44px.
+Capturas finales completas en `docs/capturas/t02/final/`; coordinador revisó error móvil,
+contenido largo móvil y locales escritorio. El error de acceso ahora sí muestra un 401 real.
 
-| Comando                                                                     | Resultado                                                                                                               |
-| --------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| `vp check`                                                                  | OK; formato, lint y tipos.                                                                                              |
-| `vp test`                                                                   | OK; 1 smoke.                                                                                                            |
-| `vp build`                                                                  | OK.                                                                                                                     |
-| `vp env exec -- npx void db generate`                                       | OK; nueva migración válida y luego sin cambios.                                                                         |
-| `vp env exec -- npx void db reset`                                          | OK; 2 migraciones, solo D1 nuevo del worktree.                                                                          |
-| `vp env exec -- npx void db seed` (dos veces)                               | OK. Este comando resetea antes de sembrar.                                                                              |
-| `vp env exec -- node --test --test-isolation=none db/tests/schema.test.mjs` | OK; 17 casos, incluido seed sin reset y login con opciones reales de Void.                                              |
-| `vp env exec -- node db/tests/local-integrity.mjs`                          | OK; integridad `ok`, cero FKs rotas y conteos esperados.                                                                |
-| `vp env exec -- node db/tests/auth-generation.mjs`                          | OK; auth habilitada solo en `/tmp/mesas-t01-auth-CEHhqu`, sin colisiones ni cambios al historial tras dos generaciones. |
+Luna ajustó waitForURL a DOMContentLoaded seguido de la señal React real y corrigió un
+selector ambiguo. La causa histórica de los timeouts NO quedó confirmada: no atribuirla
+al backend ni afirmar que esperar load fue su única causa. La pasada final observó los
+flujos correctamente. Primer intento funcional falló en selector; segundo pasó completo.
 
-Los tests de esquema tienen comando propio: `vp test` no descubre `db/**` y T01 no modifica
-la configuración. No se verificaron UI, endpoints nuevos, concurrencia HTTP ni despliegue.
-La copia temporal se conserva para inspección. Los primeros intentos de generación y check
-fallaron (parámetro en CHECK y formato); ambos problemas se corrigieron.
+## Evidencia preservada, sin repetir
 
-## Estado real y siguiente paso
+- Núcleo `cba6b2c`: revisión crítica previa, 140 comprobaciones HTTP y 16 regresiones.
+- Formularios `96e2481`: 22 escenarios / 342 comprobaciones Chromium.
+- Transición en una pestaña `ea3b4a2`: 14 / 320.
+- Contexto entre pestañas `b00e09a`: **14 / 379**; check, 8 unitarios y build del trabajador OK.
+  Contrato/informe: [T02_CONTEXT_RETURN](handoffs/T02_CONTEXT_RETURN.md).
+  Encabezado de local esperado obligatorio comparado en servidor con cookie/pertenencia;
+  409 ante discordancia, limpieza y reconfirmación de UI, sin reintento de escritura.
+  Helpers viejos adaptados mecánicamente al encabezado. Evidencia vieja no se atribuye
+  al contrato nuevo; delta cubierto por la prueba nueva.
+- Fase B Luna `e6ce321`: check sin avisos, 8 unitarios, build exit0 (aviso del log de Wrangler
+  bloqueado por sandbox) y smoke 2/2. Coordinador verificó el contenido reunido: **check sin avisos/errores, 8 unitarios
+  y build OK**, 2026-10-21 15:11 hora Chile. Primer check detectó formato del informe
+  Luna, corregido antes de repetir. Logs: `.tmp/t02-luna-integration-{check,test,build}.log`.
+  No se repitió la suite UI ni las anteriores.
 
-El usuario autorizó el 2026-10-20 integrar localmente T01 y el registro de coordinación.
-Fuentes: `facf3cd5ce1f8296ea31781db519f6386fc56425` (entrega T01; implementación `d2c65c6`)
-y `8e377b1` (coordinación). Ambas partían de `8dd81f4`.
+## Revisión final y siguiente paso
 
-El coordinador ya revisó el alcance y repitió los comandos de T01 en su worktree aislado:
-check sin advertencias, smoke, build, 17 casos de esquema, generación sin cambios,
-reset/seed dos veces, integridad local y compatibilidad de auth (dos generaciones en copia
-temporal sin cambios del historial). `codex review --base main` terminó sin defectos
-accionables. La revisión independiente repitió check, smoke, build y suite de esquema.
+Revisión crítica focalizada completada sin defectos accionables, perfil critico Sol high,
+solo lectura, delta `ec4ef7f..b00e09a`. Cuota99% confirmada antes de abrir trabajo.
+Informe: [T02_FINAL_REVIEW](handoffs/T02_FINAL_REVIEW.md), sesión y límites allí.
+No se repitieron suites ni checks aprobados, no se cambiaron archivos del núcleo.
 
-T01 y la coordinación se integraron localmente en `main` mediante un commit squash,
-conservando el código revisado, el modelo e informe del trabajador y la clasificación vigente.
-Las comprobaciones del contenido integrado pasaron (detalle abajo). El SHA de la base para
-la siguiente tarjeta se obtiene con `git rev-parse main`; el historial identifica el commit
-`feat: integrar esquema de datos y coordinacion de T01`.
-Las ramas y el worktree original se conservan para trazabilidad. No hay autorización para
-push, PR, deploy ni cambios de secretos; no se inició T02.
+El usuario autorizó integrar main y push. Squash aplicado desde `d4ffc28` sobre main,
+base `a2044a7`. Código revisado conservado, salvo ajuste exclusivo de tipos en
+shared/auth/{database,native-database}.ts durante el hook de integración. `vp check` sin avisos, `vp test`8/8 y `vp build`
+OK sobre main local, 2026-10-21 17:51. Logs `.tmp/t02-main-{check,test,build}.log`.
+No se repitieron suites de navegador aceptadas ni se tocaron datos/secretos.
+Push autorizado en curso; comprobar origin/main y CI antes de declarar publicación final.
+Origin/main estaba en `efd0616`, sin cambios remotos nuevos; el push incluye los dos
+commits previos de main local (incluida T01) y el squash de T02. Sin force-push ni rebase.
+Montaje de VenueSwitcher en shell corresponde a T09, explícitamente documentado allí.
 
-T02/T05/T06 aún deben implementar autorización por petición, cambio de contraseña inicial,
-inmutabilidad tras pago/cierre, cálculos/redondeos y comprobación de sumas entre filas. Esas
-reglas no están garantizadas por las FKs. El menú sigue vacío hasta T03; las mesas son de T04.
+## Entorno y cierre
 
-Se conserva la observación de T00: `npm audit` reportaba seis vulnerabilidades moderadas en
-una dependencia indirecta de desarrollo. No se repitió esa auditoría ni se cambiaron paquetes
-en T01; su estado actual no fue revalidado.
+Todos los trabajadores y servidores cerrados. Adam salió con /exit y se cerró su panel;
+agentes-abiertos confirmó solo coordinador PID27358. ss confirmó 5182/5184 sin listeners.
+No quedan tareas corriendo. Mantener ramas/worktrees para trazabilidad.
+Worktrees en `~/projects/mesas-wt/`, cada uno con dependencias propias; sin enlaces node_modules.
+Playwright1.64.0 declarado y fijado en paquete/lockfile; no usar otros proyectos.
+Temporales/evidencia adicional en `.tmp/` ignorado por Git. Capturas críticas conservadas
+allí bajo mesas-t02-venue-context. Los informes antiguos citan rutas históricas de /tmp;
+no volver a escribir allí. El verificador histórico de T01 auth-generation aún usa tmpdir:
+no ejecutarlo hasta adaptar su salida en el alcance de T01.
 
-## Reparto y siguiente tarjeta
+D1 de 02-auth solo sintético, alterado por flujos UI; antes de repetir casos de último admin
+revisar supuestos. D1 del correctivo crítico promovió admin en B: tampoco sirve para esos
+supuestos sin restablecer fixtures en ese entorno aislado. Nunca reset del proyecto base.
+No se verificaron producción, réplicas remotas, CI remota ni deploy. Sin cambios de secretos.
 
-- T01: `codex-xhigh`; integrada localmente en `main`, verificada.
-- T02, T05, T06 y T07: núcleo `codex-xhigh`, seguido de pantallas `free` con contrato revisado.
-- T03 y T04: completar contrato con `codex-high`, implementar con `free`.
-- T08: contrato PWA y configuración compartida con `codex-high`, implementación y pruebas `free`.
-- T09: coordinador `codex-high`.
-
-Las fases mixtas requieren reparto preciso de archivos antes de delegar. T03 también depende
-de T02 porque consume sus permisos. T08 necesita T07 para completar la revisión del resumen.
-La dependencia de T02 ya está integrada: la siguiente tarjeta es T02 (auth, roles y locales).
-Esta sesión solo realiza la integración autorizada; no lanza otra tarjeta.
-
-## Comprobaciones de integración
-
-Ejecutadas sobre el contenido integrado en `main`, el 2026-10-20:
-
-| Comando                                                                     | Resultado                                                |
-| --------------------------------------------------------------------------- | -------------------------------------------------------- |
-| `vp env exec -- npx void prepare`                                           | OK                                                       |
-| `vp check`                                                                  | OK, formato/lint/tipos sin advertencias                  |
-| `vp test`                                                                   | OK, 1 smoke                                              |
-| `vp build`                                                                  | OK                                                       |
-| `vp env exec -- node --test --test-isolation=none db/tests/schema.test.mjs` | OK, 17 casos; sin fallos ni omisiones                    |
-| `vp env exec -- npx void db generate`                                       | OK, ninguna migración nueva                              |
-| `git diff --exit-code feat/t01-esquema -- db`                               | OK, código y migraciones idénticos a la entrega revisada |
-| `git diff --check`                                                          | OK                                                       |
-
-Tanda de comprobaciones: aproximadamente medio minuto. El aviso de contraseña incorrecta
-corresponde al caso negativo esperado del login. SQLite emite su aviso experimental de Node;
-no hubo fallos en los comandos. El ajuste final de documentación solo requiere formato.
-
-No se ejecutó reset ni seed sobre el D1 del proyecto base: esas operaciones ya se verificaron
-con datos de ejemplo en el worktree aislado. No se han aplicado migraciones sobre bases
-compartidas o remotas. Se conserva la revisión independiente previa sobre el mismo código;
-no se repite por reconciliar documentación. UI, endpoints nuevos y deploy siguen fuera de alcance.
+Incidencia de integración: el hook vp staged revisa archivos aislados y no resolvía el
+tipo global generado D1Database, aunque check completo pasaba. Se sustituyó por el tipo
+de parámetro de drizzle y un contrato mínimo de withSession. Cambio exclusivamente de
+tipos; sin tocar operaciones, first-primary, consultas ni permisos. Check focalizado
+de ambos archivos pasó sin avisos. Se repiten check/test/build por este ajuste y se
+registran sus resultados en .tmp/t02-main-*.log antes de confirmar el commit.

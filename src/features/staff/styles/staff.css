@@ -1,0 +1,145 @@
+/* Administración del personal del local. */
+
+.mesas-people {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mesas-person {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 16px;
+  border: 1px solid var(--mesas-border);
+  border-radius: var(--mesas-radius);
+  background: var(--mesas-surface);
+}
+
+.mesas-person--inactive {
+  background: #fafbfc;
+}
+
+.mesas-person--inactive .mesas-person__name {
+  color: var(--mesas-muted);
+}
+
+.mesas-person__info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  /* Sin esto, un correo largo fija el ancho mínimo y desborda en móvil. */
+  min-width: 0;
+}
+
+/* El correo y el nombre pueden no tener espacios: deben poder partirse. */
+.mesas-person__name,
+.mesas-person__email {
+  overflow-wrap: anywhere;
+}
+
+.mesas-person__name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.mesas-person__self {
+  font-weight: 500;
+}
+
+.mesas-person__email {
+  font-size: 0.9375rem;
+  color: var(--mesas-muted);
+}
+
+.mesas-person__state {
+  font-size: 0.8125rem;
+  color: var(--mesas-ok);
+}
+
+.mesas-person__state--off {
+  color: var(--mesas-muted);
+}
+
+.mesas-person__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px;
+  min-width: 0;
+}
+
+.mesas-person__actions .mesas-field {
+  min-width: 150px;
+}
+
+/* Opciones de alta */
+.mesas-options {
+  margin: 0;
+  padding: 14px 16px;
+  border: 1px solid var(--mesas-border);
+  border-radius: var(--mesas-radius);
+  background: var(--mesas-surface);
+}
+
+.mesas-options legend {
+  padding: 0 6px;
+}
+
+.mesas-options__list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.mesas-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: 44px;
+  padding: 6px 4px;
+  cursor: pointer;
+}
+
+.mesas-option input {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  accent-color: var(--mesas-accent);
+}
+
+.mesas-option__title {
+  display: block;
+  font-weight: 600;
+}
+
+.mesas-option__hint {
+  display: block;
+  color: var(--mesas-muted);
+  font-size: 0.875rem;
+}
+
+@media (max-width: 620px) {
+  .mesas-person {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .mesas-person__actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .mesas-person__actions .mesas-field,
+  .mesas-person__actions .mesas-button {
+    width: 100%;
+  }
+}

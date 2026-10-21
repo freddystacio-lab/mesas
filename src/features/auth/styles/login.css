@@ -1,0 +1,55 @@
+/* Pantalla de acceso y cambio de contraseña inicial. */
+
+.mesas-auth {
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 40px 20px 56px;
+}
+
+.mesas-auth__card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--mesas-surface);
+  border: 1px solid var(--mesas-border);
+  border-radius: var(--mesas-radius);
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.mesas-auth__brand {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mesas-accent);
+}
+
+.mesas-auth__title {
+  font-size: 1.375rem;
+}
+
+.mesas-auth__subtitle {
+  color: var(--mesas-muted);
+  font-size: 0.9375rem;
+}
+
+.mesas-auth__footer {
+  color: var(--mesas-muted);
+  font-size: 0.875rem;
+  border-top: 1px solid var(--mesas-border);
+  padding-top: 14px;
+}
+
+.mesas-auth__list {
+  margin: 0;
+  padding-left: 20px;
+  color: var(--mesas-muted);
+  font-size: 0.9375rem;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}

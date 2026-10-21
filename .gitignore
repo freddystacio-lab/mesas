@@ -9,3 +9,6 @@ dist
 *.tsbuildinfo
 .DS_Store
 .dev.vars*
+playwright-report/
+test-results/
+.tmp/

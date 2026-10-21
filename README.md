@@ -19,6 +19,7 @@ vp test                                # tests
 vp build                               # build de producción
 vp env exec -- npx void prepare        # tipos generados de Void (.void/)
 vp env exec -- npx void db seed        # datos de ejemplo en la base local
+vp env exec -- npm run test:e2e        # pruebas de navegador (Playwright; PORT=51NN para otro puerto)
 ```
 
 `npm`, `npx` y `node` van con `vp env exec --` delante para usar Node 24; los comandos `vp` no lo necesitan.

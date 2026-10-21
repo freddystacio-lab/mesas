@@ -1,0 +1,9 @@
+  captura docs/capturas/t02/final/login-desktop.png
+  captura docs/capturas/t02/final/login-error-desktop.png
+  FALLA suite: page.waitForURL: Timeout 20000ms exceeded. =========================== logs =========================== waiting for navigation until "load" ============================================================
+
+================ resumen ================
+0 escenarios; 4 comprobaciones; 1 fallos.
+1 comprobaciones fallidas:
+  - [suite] page.waitForURL: Timeout 20000ms exceeded. =========================== logs =========================== waiting for navigation until "load" ============================================================
+Capturas en docs/capturas/t02/final

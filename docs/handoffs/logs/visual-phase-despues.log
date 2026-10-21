@@ -1,0 +1,23 @@
+  captura docs/capturas/t02/despues/login-desktop.png
+  captura docs/capturas/t02/despues/login-error-desktop.png
+  captura docs/capturas/t02/despues/venues-desktop.png
+  captura docs/capturas/t02/despues/staff-desktop.png
+  captura docs/capturas/t02/despues/staff-largo-desktop.png
+  medida desktop acceso: desborde=no (1440/1440) objetivos<44px=0
+  medida desktop locales: desborde=no (1440/1440) objetivos<44px=0
+  medida desktop personal (incluye la fila de contenido largo): desborde=no (1440/1440) objetivos<44px=0
+  captura docs/capturas/t02/despues/login-mobile.png
+  captura docs/capturas/t02/despues/login-error-mobile.png
+  captura docs/capturas/t02/despues/venues-mobile.png
+  captura docs/capturas/t02/despues/staff-mobile.png
+  captura docs/capturas/t02/despues/staff-largo-mobile.png
+  medida mobile acceso: desborde=no (390/390) objetivos<44px=0
+  medida mobile locales: desborde=no (390/390) objetivos<44px=0
+  medida mobile personal (incluye la fila de contenido largo): desborde=no (390/390) objetivos<44px=0
+
+Fase visual completada: la línea base no exige comprobaciones de interfaz.
+
+================ resumen ================
+0 escenarios; 12 comprobaciones; 0 fallos.
+Todas las comprobaciones de interfaz pasaron.
+Capturas en docs/capturas/t02/despues
