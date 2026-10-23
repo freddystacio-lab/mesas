@@ -1,5 +1,21 @@
 # Estado de la sesión
 
+## Actualización: T03 integrada
+
+Actualizado: 2026-10-23. T03 menú y catálogo queda integrada en `main` como un squash
+del delta de la tarjeta desde `9345c77` hasta `aea5255`. La rama incluía también cambios
+locales de política de agentes; esos cambios no se incluyeron. Se incluyó el informe
+T03 y el usuario autorizó conservar la actualización de este handoff. T02 ya había
+incorporado Playwright 1.64 del proyecto en `e007028`; no se integró la rama
+`chore/playwright` separadamente.
+
+La verificación final registrada para T03: `vp check` (119 archivos formateados, cero
+avisos/errores), `vp test` (19 tests), `vp build`, seed D1 local y Playwright 6/6 en
+5183 con `--strictPort` y `--workers=1`. Revisión independiente GLM sin defectos
+accionables. No se repitieron las suites durante la integración porque la fuente de T03
+no cambió. A2 se verifica por guard atómico en el `UPDATE`; no hay una prueba concurrente
+de carrera. Logs originales siguen en `.tmp/` del worktree T03.
+
 Actualizado: 2026-10-21,17:48. T02 integrada y publicada en main mediante squash `e007028`. Cuota recargada,99% confirmado antes de la revisión final.
 T02 es la única tarjeta de esta sesión. Base previa main `a2044a7`; no iniciar T03/T04 ni deploy.
 
@@ -90,10 +106,7 @@ El hook de commit pasó; commit squash `e007028`, publicado con push normal auto
 
 ## Estado para retomar
 
-T01 y T02 están publicadas en main; T02 incluye Playwright del proyecto. No queda
-trabajo de implementación ni verificación local pendiente de esta tarjeta. Ver CI
-del HEAD remoto en GitHub como fuente de resultado remoto, sin inventar un deploy.
-No se creó PR ni se desplegó; el usuario autorizó integración local y push directo.
-T03 es la siguiente tarjeta dependiente disponible, pero no se inició ni se delegó.
-Mantener ramas/worktrees hasta una limpieza autorizada; no hay servidores ni trabajadores
-de Mesas activos aparte del coordinador. Otros proyectos no se tocaron.
+T01, T02 y T03 están integradas en `main`; T02 incluye Playwright del proyecto. El
+usuario autorizó el push de T03. No se creó PR ni se desplegó. Las ramas/worktrees de
+origen se conservan para trazabilidad. No hay servidores ni trabajadores de Mesas activos;
+los trabajadores de otros proyectos no se tocaron.
