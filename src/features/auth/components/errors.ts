@@ -23,7 +23,12 @@ export function describeError(error: unknown, fallback: string): string {
       case "RATE_LIMITED":
         return "Demasiados intentos. Espera un momento antes de volver a intentarlo.";
       case "INVALID_INPUT":
-        return "Revisa los datos ingresados e inténtalo de nuevo.";
+        // 400 de validación → mensaje genérico. Un 409 es un conflicto de estado
+        // (p. ej. cuenta ya abierta, carrera de apertura): el texto del servidor es
+        // accionable y se muestra tal cual en vez de ocultarlo.
+        return error.status === 409
+          ? error.message
+          : "Revisa los datos ingresados e inténtalo de nuevo.";
       case "STAFF_CONFLICT":
       case "LAST_ADMIN":
       case "NOT_FOUND":

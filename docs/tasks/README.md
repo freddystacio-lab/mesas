@@ -36,39 +36,28 @@ fuente de verdad del reparto de trabajo: **una tarea = un archivo = una rama = u
 O = onda. La **onda 0** es secuencial y la hace el integrador. Las ondas O1–O5 contienen
 trabajo paralelizable (una tarea por subagente, en worktree propio).
 
-### Clasificación de ejecutores (2026-10-20)
+### Clasificación vigente de ejecutores — solo Mesas
 
-El campo **Ejecutor** de cada tarjeta prevalece sobre las etiquetas históricas de
-"Dueño", "Agente" y ondas del índice. T01 va primero y se ejecutará por un solo
-trabajador Codex `xhigh`. T00 ya está hecha; T01 quedó integrada localmente en `main`
-con comprobaciones aprobadas el 2026-10-20. T02–T09 siguen pendientes.
-T02 verificada: UI `e6ce321` (13/124 y2 smoke), correctivo `b00e09a` (14/379),
-revisión crítica final sin defectos accionables. Check,8 unitarios y build en verde.
-Todos los trabajadores/servidores de Mesas cerrados. T02+Playwright integradas por
-squash `e007028`, push autorizado completado a main, sin deploy.
-Estado en [SESSION_HANDOFF](../SESSION_HANDOFF.md).
-El usuario dio su **OK para iniciar T01** el 2026-10-20. Las demás tarjetas esperan
-sus dependencias y la revisión de sus contratos.
+La política local de [AGENTS](../../AGENTS.md#coordinación-exclusiva-de-mesas) y
+[AGENT_POLICY](../AGENT_POLICY.md) prevalece sobre las etiquetas históricas. Elegir
+modelo por rol usando el benchmark reciente cuando exista; si falta o venció, seguir la
+cascada de ocho escalones documentada allí. Groq queda excluido. Codex Luna es automático
+solo después de agotar los siete escalones gratuitos y confirmar cuota sobre 30 %; se
+anota en la tarjeta y se informa al final del turno. Las partes críticas requieren
+pruebas específicas y revisión independiente con otro proveedor gratuito cuando haya
+uno disponible.
 
-- `codex-xhigh`: núcleo crítico de datos, dinero, permisos o seguridad.
-- `codex-high`: coordinador; prepara contratos, revisa e integra con autorización.
-- `free`: trabajador OpenCode; implementa un contrato cerrado y revisado.
-- La flecha en **Ejecutor** indica fases sucesivas, con un solo agente por fase.
-  Antes de lanzar una tarjeta mixta, el coordinador fija el reparto de archivos y
-  el contrato; no se comparte un worktree entre trabajadores simultáneos.
-- No hay paralelismo automático por pertenecer a una onda: las dependencias deben
-  estar integradas en `main`. T03 también depende de T02 porque usa `shared/rbac.ts`.
-  T08 espera T07 para completar las comprobaciones del resumen del día.
-- Máximo dos trabajadores simultáneos en tarjetas independientes. Los gratuitos
-  solo reciben código y datos de ejemplo, sin secretos ni datos personales reales.
+T01/T02 integradas y publicadas, T02 squash e007028; los autores y resultados históricos
+se conservan en sus informes. T03–T09 usan el nuevo reparto. Completar contrato antes de
+lanzar y mantener archivos/estado separados. Una tarjeta por sesión; un trabajador por
+defecto y máximo dos únicamente si el trabajo autorizado es independiente.
 
-La clasificación inicial no inició implementación. Tras el OK del usuario se lanzó
-solo T01, en el panel `Georgia`, con rama y worktree exclusivos. Entregó `facf3cd`;
-el coordinador repitió sus verificaciones y la revisión independiente no encontró
-defectos accionables. El usuario autorizó integrar T01 y su documentación localmente
-en `main` el 2026-10-20. En aquella ronda no se lanzaron otras tarjetas.
-La integración y sus checks están completos. T02 está en curso; T03 espera
-también la integración de T02 y su contrato de permisos.
+Datos/dinero/permisos/seguridad siguen siendo críticos: requieren pruebas específicas
+y revisión independiente de otro proveedor gratuito cuando haya uno disponible. Si se
+agotan los siete escalones gratuitos y la cuota de Codex no supera el 30 %, dejar la
+tarjeta en espera; Codex Luna solo se usa según la regla de la cascada. No usar codex review
+salvo petición expresa. Dependencias: T03 necesita T01/T02; T08 espera T07. Estado en
+[SESSION_HANDOFF](../SESSION_HANDOFF.md).
 
 ---
 

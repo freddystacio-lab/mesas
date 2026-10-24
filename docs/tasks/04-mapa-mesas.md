@@ -1,6 +1,6 @@
 # 04 · mapa-mesas
 
-**Ejecutor:** `codex-high` (completar contrato) → `free` (implementación).
+**Ejecutor:** coordinador GPT-6-Luna medium (contrato) → trabajador gratuito según `AGENT_POLICY`.
 **Motivo:** la grilla, el refresco y los endpoints siguen reglas conocidas. El contrato debe definir cómo abrir cuentas sin duplicados usando la restricción de T01 y los permisos de T02.
 **Condición de lanzamiento:** contratos y restricción de cuenta única revisados; si requieren cambiar esquema o seguridad, esa parte corresponde a `codex-xhigh`, nunca al trabajador gratuito.
 
@@ -85,12 +85,26 @@ listado y apertura de cuenta.
 
 ## Entrega
 
-SHA + informe. **Contrato a comunicar:** forma del JSON de mesa (estado, monto en curso,
-comensales) y del endpoint de apertura de cuenta, porque la tarea 05 construirá sobre ellos sin
-poder tocar tus archivos.
+- Rama/worktree: `feat/t04-mesas` · `~/projects/mesas-wt/04-mesas`; SHA de entrega: `2aa1f9d`.
+- Implementación: mapa, APIs, apertura atómica de cuentas, CLP entero, día de negocio, polling y fixtures.
+- Contrato para T05: GET `/api/tables` → `{ tables: TableOverview[] }`; cada mesa incluye `id, label, zone, seats, active, state, openOrder`, y `openOrder` puede ser `null` o `{ id, guestsCount, amountClp, openedAt, openedByName }`. POST `/api/orders` recibe `{ tableId, guestsCount? }` y devuelve `{ order: OrderSummary }` con 201. GET `/api/orders` devuelve `{ businessDay, orders }`.
+- Evidencia guardada en el worktree: `.tmp/check-final.log` (sin avisos), `.tmp/test-final.log` (54/54), `.tmp/build-final.log` (OK), `.tmp/playwright-t04.log` (6/6 móvil/escritorio).
+- Revisión independiente: Google Gemini 3.5 Flash Lite, solo lectura; sin hallazgos altos ni bloqueantes en aislamiento, concurrencia, CLP, DST o polling.
+- Riesgos abiertos: un ciclo de polling puede tardar hasta 3 s; errores de excepción pueden producir 500 con poco detalle; límites del plan gratuito D1 si crece el número de locales.
+- Usuario autorizó la integración a main y push el 2026-10-24; ejecución en curso.
 
 ## Riesgo conocido
 
 El polling de 3 s contra una API con `venue_id` por consulta puede castigar los límites de D1 en
 el plan gratuito si el número de locales crece: mide y anótalo en el informe (latencia típica de
 la lista de mesas).
+
+## Relevo
+
+- De → a: GLM Zen → OpenRouter free → NVIDIA NIM → Kilo `kilo/kilo-auto/free`; cuotas agotadas o NIM sin respuesta · 2026-10-24.
+- Hecho: WIP `27bd98f`/ `427d4a0`; entrega en `2aa1f9d`. Check, 54 tests, build y 6 E2E ya están aprobados en los logs indicados arriba.
+- Revisión: Gemini 3.5 Flash recibió 429 (5/min); ping confirmó que seguía bloqueado, se cerró y se retomó en el mismo worktree con Gemini 3.5 Flash Lite. Sin hallazgos altos/bloqueantes.
+- Pendiente: integrar T04 solo tras OK del usuario; no repetir suites sin cambio de código.
+- Último error: Google 429 temporal de 5 solicitudes/minuto. La sesión bloqueada se cerró; el revisor finalizó con el modelo alternativo.
+- Decisiones: mantener un dueño por worktree; usar Playwright instalado en Mesas, nunca una ruta de barber-shop.
+- No repetir: check/test/build ni Playwright, respaldados por logs de las 15:28; revisión crítica ya realizada.
