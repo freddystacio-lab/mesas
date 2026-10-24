@@ -91,7 +91,7 @@ listado y apertura de cuenta.
 - Evidencia guardada en el worktree: `.tmp/check-final.log` (sin avisos), `.tmp/test-final.log` (54/54), `.tmp/build-final.log` (OK), `.tmp/playwright-t04.log` (6/6 móvil/escritorio).
 - Revisión independiente: Google Gemini 3.5 Flash Lite, solo lectura; sin hallazgos altos ni bloqueantes en aislamiento, concurrencia, CLP, DST o polling.
 - Riesgos abiertos: un ciclo de polling puede tardar hasta 3 s; errores de excepción pueden producir 500 con poco detalle; límites del plan gratuito D1 si crece el número de locales.
-- Usuario autorizó la integración a main y push el 2026-10-24; ejecución en curso.
+- Integrada localmente a main en `56dcfda`; push autorizado pero bloqueado por la herramienta, ver handoff.
 
 ## Riesgo conocido
 
